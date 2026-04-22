@@ -1,0 +1,86 @@
+<!-- ===================================== -->
+<!-- File: templates/make_payment.html -->
+<!-- Make Payment -->
+<!-- ===================================== -->
+{% extends "base.html" %}
+
+{% block title %}Make Payment{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg">
+                <div class="card-header bg-success text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-credit-card"></i> Make Payment
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Booking Details -->
+                    <div class="alert alert-info">
+                        <h5><i class="bi bi-info-circle"></i> Booking Details</h5>
+                        <hr>
+                        <p class="mb-1"><strong>Booking ID:</strong> #{{ booking[0] }}</p>
+                        <p class="mb-1"><strong>Date:</strong> {{ booking[1] }}</p>
+                        <p class="mb-1"><strong>Type:</strong> {{ booking[2] }}</p>
+                        <p class="mb-1"><strong>Photographer:</strong> {{ booking[4] }}</p>
+                        <p class="mb-0"><strong>Amount:</strong> <span class="text-success fs-4">${{ booking[3] }}</span></p>
+                    </div>
+                    
+                    <!-- Payment Form -->
+                    <form method="POST" action="{{ url_for('make_payment', booking_id=booking[0]) }}">
+                        <div class="mb-3">
+                            <label for="amount" class="form-label">
+                                <strong>Payment Amount</strong> <span class="text-danger">*</span>
+                            </label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text">$</span>
+                                <input type="number" class="form-control" id="amount" name="amount" 
+                                       value="{{ booking[3] }}" step="0.01" min="0" required>
+                            </div>
+                            <div class="form-text">You can pay partial amount or full amount</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="payment_method" class="form-label">
+                                <strong>Payment Method</strong> <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select form-select-lg" id="payment_method" name="payment_method" required>
+                                <option value="">Choose payment method...</option>
+                                <option value="Credit Card">Credit Card</option>
+                                <option value="Debit Card">Debit Card</option>
+                                <option value="Bank Transfer">Bank Transfer</option>
+                                <option value="Cash">Cash</option>
+                                <option value="Online">Online Payment</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label for="transaction_id" class="form-label">
+                                <strong>Transaction ID</strong> (optional)
+                            </label>
+                            <input type="text" class="form-control" id="transaction_id" name="transaction_id" 
+                                   placeholder="Enter transaction reference number">
+                        </div>
+                        
+                        <div class="alert alert-warning">
+                            <i class="bi bi-exclamation-triangle"></i>
+                            <strong>Note:</strong> This is a demo payment system. In production, integrate with real payment gateway.
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('my_bookings') }}" class="btn btn-secondary btn-lg">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="bi bi-check-circle"></i> Submit Payment
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

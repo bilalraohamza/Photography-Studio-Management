@@ -1,0 +1,83 @@
+<!-- ===================================== -->
+<!-- File: templates/view_feedback.html -->
+<!-- View All Feedback -->
+<!-- ===================================== -->
+{% extends "base.html" %}
+
+{% block title %}View Feedback{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold">
+                <i class="bi bi-star-fill"></i> Client Feedback
+            </h2>
+            <p class="text-muted">View all client reviews and ratings</p>
+        </div>
+    </div>
+    
+    <div class="row">
+        {% if feedbacks %}
+            {% for feedback in feedbacks %}
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h6 class="mb-0 text-primary">{{ feedback[5] }}</h6>
+                                <small class="text-muted">→ {{ feedback[6] }}</small>
+                            </div>
+                            <div class="text-end">
+                                <div class="rating">
+                                    {% for i in range(feedback[1]) %}
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    {% endfor %}
+                                    {% for i in range(5 - feedback[1]) %}
+                                        <i class="bi bi-star text-muted"></i>
+                                    {% endfor %}
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <p class="small mb-2">
+                            <strong>Booking:</strong> #{{ feedback[7] }} | {{ feedback[8] }}
+                        </p>
+                        
+                        <div class="alert alert-light mb-2">
+                            <strong class="text-primary">Client Review:</strong>
+                            <p class="mb-0 mt-1 small">{{ feedback[2] }}</p>
+                        </div>
+                        
+                        {% if feedback[3] %}
+                            <div class="alert alert-success mb-0">
+                                <strong class="text-success">Photographer Response:</strong>
+                                <p class="mb-0 mt-1 small">{{ feedback[3] }}</p>
+                            </div>
+                        {% else %}
+                            <span class="badge bg-warning">No response yet</span>
+                        {% endif %}
+                        
+                        <div class="text-end mt-2">
+                            <small class="text-muted">
+                                <i class="bi bi-calendar"></i> {{ feedback[4].strftime('%B %d, %Y') }}
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-star text-muted" style="font-size: 4rem;"></i>
+                        <h4 class="mt-3 text-muted">No feedback yet</h4>
+                        <p class="text-muted">Client reviews will appear here</p>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

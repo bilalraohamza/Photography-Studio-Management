@@ -1,0 +1,125 @@
+<!-- ===================================== -->
+<!-- File: templates/book_session.html -->
+<!-- Book a Photo Session -->
+<!-- ===================================== -->
+{% extends "base.html" %}
+
+{% block title %}Book Session{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-calendar-plus"></i> Book a Photo Session
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" action="{{ url_for('book_session') }}">
+                        <!-- Photographer Selection -->
+                        <div class="mb-4">
+                            <label for="photographer_id" class="form-label">
+                                <strong>Select Photographer</strong> <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select form-select-lg" id="photographer_id" name="photographer_id" required>
+                                <option value="">Choose a photographer...</option>
+                                {% for photographer in photographers %}
+                                <option value="{{ photographer[0] }}">
+                                    {{ photographer[1] }} - {{ photographer[2] }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        
+                        <!-- Shoot Type Selection -->
+                        <div class="mb-4">
+                            <label for="shoot_type_id" class="form-label">
+                                <strong>Shoot Type</strong> <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select form-select-lg" id="shoot_type_id" name="shoot_type_id" required onchange="updatePrice()">
+                                <option value="">Choose shoot type...</option>
+                                {% for shoot_type in shoot_types %}
+                                <option value="{{ shoot_type[0] }}" data-price="{{ shoot_type[2] }}" data-duration="{{ shoot_type[3] }}">
+                                    {{ shoot_type[1] }} - ${{ shoot_type[2] }} ({{ shoot_type[3] }}hrs)
+                                </option>
+                                {% endfor %}
+                            </select>
+                            <div id="shootTypeInfo" class="mt-2"></div>
+                        </div>
+                        
+                        <!-- Date and Time -->
+                        <div class="row mb-4">
+                            <div class="col-md-6">
+                                <label for="shoot_date" class="form-label">
+                                    <strong>Date</strong> <span class="text-danger">*</span>
+                                </label>
+<input type="date" class="form-control form-control-lg" id="shoot_date" name="shoot_date" 
+       min="{{ (now() + timedelta(days=1)).strftime('%Y-%m-%d') }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="shoot_time" class="form-label">
+                                    <strong>Time</strong> <span class="text-danger">*</span>
+                                </label>
+                                <input type="time" class="form-control form-control-lg" id="shoot_time" name="shoot_time" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Location -->
+                        <div class="mb-4">
+                            <label for="location" class="form-label">
+                                <strong>Location</strong>
+                            </label>
+                            <input type="text" class="form-control form-control-lg" id="location" name="location" 
+                                   placeholder="e.g., Studio A, Central Park, etc.">
+                        </div>
+                        
+                        <!-- Notes -->
+                        <div class="mb-4">
+                            <label for="notes" class="form-label">
+                                <strong>Additional Notes</strong>
+                            </label>
+                            <textarea class="form-control" id="notes" name="notes" rows="3" 
+                                      placeholder="Any special requirements or preferences..."></textarea>
+                        </div>
+                        
+                        <!-- Alert Box -->
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i>
+                            <strong>Note:</strong> Your booking request will be sent to the photographer for confirmation. 
+                            You'll receive a notification once they respond.
+                        </div>
+                        
+                        <!-- Submit Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('client_dashboard') }}" class="btn btn-secondary btn-lg">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-check-circle"></i> Submit Booking Request
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function updatePrice() {
+    var select = document.getElementById('shoot_type_id');
+    var selectedOption = select.options[select.selectedIndex];
+    var info = document.getElementById('shootTypeInfo');
+    
+    if (selectedOption.value) {
+        var price = selectedOption.getAttribute('data-price');
+        var duration = selectedOption.getAttribute('data-duration');
+        info.innerHTML = '<div class="alert alert-success"><i class="bi bi-info-circle"></i> Price: <strong>$' + price + '</strong> | Duration: <strong>' + duration + ' hours</strong></div>';
+    } else {
+        info.innerHTML = '';
+    }
+}
+</script>
+{% endblock %}

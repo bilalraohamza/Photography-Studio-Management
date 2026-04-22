@@ -1,0 +1,79 @@
+<!-- ===================================== -->
+<!-- File: templates/manage_clients.html -->
+<!-- Manage Clients -->
+<!-- ===================================== -->
+{% extends "base.html" %}
+
+{% block title %}Manage Clients{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold">
+                <i class="bi bi-people"></i> Manage Clients
+            </h2>
+            <p class="text-muted">View all registered clients</p>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {% if clients %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Client ID</th>
+                                <th>Name</th>
+                                <th>Contact</th>
+                                <th>Registration Date</th>
+                                <th>Total Bookings</th>
+                                <th>Total Spent</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for client in clients %}
+                            <tr>
+                                <td><strong>#{{ client[0] }}</strong></td>
+                                <td>{{ client[1] }}</td>
+                                <td>
+                                    <small>
+                                        <i class="bi bi-envelope"></i> {{ client[2] }}<br>
+                                        <i class="bi bi-telephone"></i> {{ client[3] or 'N/A' }}
+                                    </small>
+                                </td>
+                                <td>{{ client[4] }}</td>
+                                <td class="text-center">
+                                    <span class="badge bg-info">{{ client[6] }}</span>
+                                </td>
+                                <td class="text-success">
+                                    <strong>${{ "%.2f"|format(client[7] or 0) }}</strong>
+                                </td>
+                                <td>
+                                    {% if client[5] %}
+                                        <span class="badge bg-success">
+                                            <i class="bi bi-check-circle"></i> Active
+                                        </span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">
+                                            <i class="bi bi-x-circle"></i> Inactive
+                                        </span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="bi bi-people text-muted" style="font-size: 4rem;"></i>
+                    <h4 class="mt-3 text-muted">No clients registered</h4>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

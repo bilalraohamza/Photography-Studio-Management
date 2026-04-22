@@ -1,0 +1,103 @@
+<!-- ===================================== -->
+<!-- File: templates/index.html -->
+<!-- Landing Page -->
+<!-- ===================================== -->
+{% extends "base.html" %}
+
+{% block title %}Home - Photography Studio{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<div class="hero-section bg-primary text-white text-center py-5">
+    <div class="container">
+        <h1 class="display-3 fw-bold mb-3">
+            <i class="bi bi-camera-fill"></i> Professional Photography Studio
+        </h1>
+        <p class="lead mb-4">Capture your moments with our expert photographers</p>
+        <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+            <a href="{{ url_for('register') }}" class="btn btn-light btn-lg px-5">
+                <i class="bi bi-person-plus"></i> Get Started
+            </a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-5">
+                <i class="bi bi-box-arrow-in-right"></i> Login
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div class="container my-5">
+    <h2 class="text-center mb-5">Why Choose Us</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-people-fill text-primary" style="font-size: 3rem;"></i>
+                    <h5 class="card-title mt-3">Expert Photographers</h5>
+                    <p class="card-text">Professional photographers with years of experience in various photography styles.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-calendar-check text-primary" style="font-size: 3rem;"></i>
+                    <h5 class="card-title mt-3">Easy Booking</h5>
+                    <p class="card-text">Book your sessions online with just a few clicks. Flexible scheduling available.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body text-center">
+                    <i class="bi bi-star-fill text-primary" style="font-size: 3rem;"></i>
+                    <h5 class="card-title mt-3">Quality Guaranteed</h5>
+                    <p class="card-text">High-quality photos delivered on time. Your satisfaction is our priority.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Services Section -->
+<div class="bg-light py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Our Services</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center">
+                    <i class="bi bi-person text-primary" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Portrait Photography</h5>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center">
+                    <i class="bi bi-heart-fill text-primary" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Wedding Photography</h5>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center">
+                    <i class="bi bi-briefcase text-primary" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Event Photography</h5>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="text-center">
+                    <i class="bi bi-box text-primary" style="font-size: 2.5rem;"></i>
+                    <h5 class="mt-2">Product Photography</h5>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="container my-5 text-center">
+    <h2 class="mb-3">Ready to Get Started?</h2>
+    <p class="lead mb-4">Join our photography studio today!</p>
+    <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg px-5">
+        <i class="bi bi-person-plus"></i> Register Now
+    </a>
+</div>
+{% endblock %}

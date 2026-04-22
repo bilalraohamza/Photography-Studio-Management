@@ -1,0 +1,127 @@
+<!-- ===================================== -->
+<!-- File: templates/photographer_feedback.html -->
+<!-- View Feedback - FIXED FLICKERING -->
+<!-- ===================================== -->
+{% extends "base.html" %}
+
+{% block title %}Feedback{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold">
+                <i class="bi bi-star-fill"></i> Client Feedback
+            </h2>
+            <p class="text-muted">View and respond to client reviews</p>
+        </div>
+    </div>
+    
+    <div class="row">
+        {% if feedbacks %}
+            {% for feedback in feedbacks %}
+            <div class="col-lg-6 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <div>
+                                <h5 class="card-title mb-1">{{ feedback[5] }}</h5>
+                                <small class="text-muted">
+                                    Booking #{{ feedback[6] }} | {{ feedback[7] }}
+                                </small>
+                            </div>
+                            <div class="text-end">
+                                <div class="rating">
+                                    {% for i in range(feedback[1]) %}
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                    {% endfor %}
+                                    {% for i in range(5 - feedback[1]) %}
+                                        <i class="bi bi-star text-warning"></i>
+                                    {% endfor %}
+                                </div>
+                                <small class="text-muted">{{ feedback[4].strftime('%b %d, %Y') }}</small>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-light mb-3">
+                            <i class="bi bi-chat-quote"></i>
+                            <strong>Client's Review:</strong>
+                            <p class="mb-0 mt-2">{{ feedback[2] }}</p>
+                        </div>
+                        
+                        {% if feedback[3] %}
+                            <div class="alert alert-success mb-0">
+                                <i class="bi bi-reply"></i>
+                                <strong>Your Response:</strong>
+                                <p class="mb-0 mt-2">{{ feedback[3] }}</p>
+                            </div>
+                        {% else %}
+                            <button type="button" class="btn btn-primary btn-sm" 
+                                    data-bs-toggle="modal" 
+                                    data-bs-target="#responseModal{{ feedback[0] }}">
+                                <i class="bi bi-reply"></i> Respond to Feedback
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-body text-center py-5">
+                        <i class="bi bi-star text-muted" style="font-size: 4rem;"></i>
+                        <h4 class="mt-3 text-muted">No feedback yet</h4>
+                        <p class="text-muted">Client reviews will appear here after completed bookings</p>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- MODALS SECTION - Outside the loop for better performance -->
+{% if feedbacks %}
+    {% for feedback in feedbacks %}
+        {% if not feedback[3] %}
+        <!-- Response Modal for Feedback #{{ feedback[0] }} -->
+        <div class="modal fade" id="responseModal{{ feedback[0] }}" tabindex="-1" aria-labelledby="responseModalLabel{{ feedback[0] }}" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="responseModalLabel{{ feedback[0] }}">Respond to Feedback</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <form method="POST" action="{{ url_for('respond_feedback', feedback_id=feedback[0]) }}">
+                        <div class="modal-body">
+                            <div class="alert alert-info">
+                                <strong>Responding to:</strong> {{ feedback[5] }}<br>
+                                <small>Rating: {{ feedback[1] }} stars</small>
+                            </div>
+                            <div class="mb-3">
+                                <label for="response{{ feedback[0] }}" class="form-label">Your Response</label>
+                                <textarea class="form-control" 
+                                          id="response{{ feedback[0] }}" 
+                                          name="response" 
+                                          rows="4" 
+                                          required 
+                                          placeholder="Thank the client or address their concerns..."></textarea>
+                            </div>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-send"></i> Submit Response
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+
+{% endblock %}

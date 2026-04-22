@@ -1,0 +1,208 @@
+<!-- ===================================== -->
+<!-- File: templates/client_dashboard.html -->
+<!-- Client Dashboard -->
+<!-- ===================================== -->
+{% extends "base.html" %}
+
+{% block title %}Client Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Page Header -->
+        <div class="col-12 mb-4">
+            <h2 class="fw-bold">
+                <i class="bi bi-speedometer2"></i> Client Dashboard
+            </h2>
+            <p class="text-muted">Welcome back, {{ session.first_name }}!</p>
+        </div>
+    </div>
+    
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6 col-lg-3">
+            <div class="card bg-primary text-white shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2">Total Bookings</h6>
+                            <h2 class="card-title mb-0">{{ total_bookings }}</h2>
+                        </div>
+                        <i class="bi bi-calendar-check" style="font-size: 3rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card bg-warning text-white shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2">Pending</h6>
+                            <h2 class="card-title mb-0">{{ pending_bookings }}</h2>
+                        </div>
+                        <i class="bi bi-clock-history" style="font-size: 3rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card bg-success text-white shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2">Completed</h6>
+                            <h2 class="card-title mb-0">{{ completed_bookings }}</h2>
+                        </div>
+                        <i class="bi bi-check-circle" style="font-size: 3rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-lg-3">
+            <div class="card bg-info text-white shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2">Notifications</h6>
+                            <h2 class="card-title mb-0">{{ unread_notifications }}</h2>
+                        </div>
+                        <i class="bi bi-bell" style="font-size: 3rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">
+                        <i class="bi bi-lightning-fill text-warning"></i> Quick Actions
+                    </h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ url_for('book_session') }}" class="btn btn-primary">
+                            <i class="bi bi-calendar-plus"></i> Book New Session
+                        </a>
+                        <a href="{{ url_for('my_bookings') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-list-ul"></i> View All Bookings
+                        </a>
+                        <a href="{{ url_for('client_payments') }}" class="btn btn-outline-success">
+                            <i class="bi bi-credit-card"></i> Payment History
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <!-- Recent Bookings -->
+        <div class="col-lg-7">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-calendar-event"></i> Recent Bookings
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_bookings %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Date</th>
+                                        <th>Photographer</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for booking in recent_bookings %}
+                                    <tr>
+                                        <td><strong>#{{ booking[0] }}</strong></td>
+                                        <td>{{ booking[1] }}<br><small class="text-muted">{{ booking[2] }}</small></td>
+                                        <td>{{ booking[3] }}</td>
+                                        <td>{{ booking[4] }}</td>
+                                        <td>
+                                            {% if booking[5] == 'Confirmed' %}
+                                                <span class="badge bg-success">{{ booking[5] }}</span>
+                                            {% elif booking[5] == 'Pending' %}
+                                                <span class="badge bg-warning">{{ booking[5] }}</span>
+                                            {% elif booking[5] == 'Completed' %}
+                                                <span class="badge bg-info">{{ booking[5] }}</span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">{{ booking[5] }}</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-calendar-x text-muted" style="font-size: 3rem;"></i>
+                            <p class="text-muted mt-3">No bookings yet. Book your first session!</p>
+                            <a href="{{ url_for('book_session') }}" class="btn btn-primary">
+                                <i class="bi bi-calendar-plus"></i> Book Now
+                            </a>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Notifications -->
+        <div class="col-lg-5">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <h5 class="card-title mb-0">
+                        <i class="bi bi-bell"></i> Recent Notifications
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if notifications %}
+                        <div class="list-group list-group-flush">
+                            {% for notif in notifications %}
+                            <div class="list-group-item px-0 {% if not notif[4] %}bg-light{% endif %}">
+                                <div class="d-flex w-100 justify-content-between">
+                                    <h6 class="mb-1">
+                                        {% if notif[2] == 'Confirmation' %}
+                                            <i class="bi bi-check-circle text-success"></i>
+                                        {% elif notif[2] == 'Payment' %}
+                                            <i class="bi bi-credit-card text-primary"></i>
+                                        {% else %}
+                                            <i class="bi bi-info-circle text-info"></i>
+                                        {% endif %}
+                                        {{ notif[2] }}
+                                    </h6>
+                                    <small>{{ notif[3].strftime('%b %d') }}</small>
+                                </div>
+                                <p class="mb-1 small">{{ notif[1] }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="text-center mt-3">
+                            <a href="{{ url_for('all_notifications') }}" class="btn btn-sm btn-outline-primary">
+                                View All Notifications
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="bi bi-bell-slash text-muted" style="font-size: 3rem;"></i>
+                            <p class="text-muted mt-3">No new notifications</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

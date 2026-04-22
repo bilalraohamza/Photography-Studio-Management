@@ -1,0 +1,107 @@
+<!-- ===================================== -->
+<!-- File: templates/manage_shoot_types.html -->
+<!-- Manage Shoot Types -->
+<!-- ===================================== -->
+{% extends "base.html" %}
+
+{% block title %}Manage Shoot Types{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold">
+                <i class="bi bi-camera-reels"></i> Manage Shoot Types
+            </h2>
+            <p class="text-muted">Configure photography session types and pricing</p>
+        </div>
+    </div>
+    
+    <div class="row">
+        <!-- Add Shoot Type Form -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-plus-circle"></i> Add Shoot Type
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('manage_shoot_types') }}">
+                        <div class="mb-3">
+                            <label for="type_name" class="form-label">Type Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="type_name" name="type_name" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="base_price" class="form-label">Base Price ($) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="base_price" name="base_price" 
+                                   step="0.01" min="0" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="duration_hours" class="form-label">Duration (hours) <span class="text-danger">*</span></label>
+                            <input type="number" class="form-control" id="duration_hours" name="duration_hours" 
+                                   min="1" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-plus-circle"></i> Add Shoot Type
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Shoot Types List -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    {% if shoot_types %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Type Name</th>
+                                        <th>Base Price</th>
+                                        <th>Duration</th>
+                                        <th>Total Bookings</th>
+                                        <th>Description</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for shoot_type in shoot_types %}
+                                    <tr>
+                                        <td><strong>#{{ shoot_type[0] }}</strong></td>
+                                        <td>{{ shoot_type[1] }}</td>
+                                        <td class="text-success"><strong>${{ shoot_type[2] }}</strong></td>
+                                        <td>{{ shoot_type[3] }} hours</td>
+                                        <td class="text-center">
+                                            <span class="badge bg-info">{{ shoot_type[5] }}</span>
+                                        </td>
+                                        <td><small>{{ shoot_type[4][:50] if shoot_type[4] else 'N/A' }}...</small></td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="bi bi-camera-reels text-muted" style="font-size: 4rem;"></i>
+                            <h5 class="mt-3 text-muted">No shoot types configured</h5>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

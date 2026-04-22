@@ -1,0 +1,197 @@
+<!-- ===================================== -->
+<!-- File: templates/manager_dashboard.html -->
+<!-- Manager Dashboard -->
+<!-- ===================================== -->
+{% extends "base.html" %}
+
+{% block title %}Manager Dashboard{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Page Header -->
+        <div class="col-12 mb-4">
+            <h2 class="fw-bold">
+                <i class="bi bi-speedometer2"></i> Manager Dashboard
+            </h2>
+            <p class="text-muted">Welcome, {{ session.full_name }}!</p>
+        </div>
+    </div>
+    
+    <!-- Statistics Cards -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-6 col-xl-3">
+            <div class="card bg-primary text-white shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2">Total Clients</h6>
+                            <h2 class="card-title mb-0">{{ total_clients }}</h2>
+                        </div>
+                        <i class="bi bi-people" style="font-size: 3rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-xl-3">
+            <div class="card bg-success text-white shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2">Photographers</h6>
+                            <h2 class="card-title mb-0">{{ total_photographers }}</h2>
+                            {% if pending_approvals > 0 %}
+                                <small><i class="bi bi-clock"></i> {{ pending_approvals }} pending</small>
+                            {% endif %}
+                        </div>
+                        <i class="bi bi-camera" style="font-size: 3rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-xl-3">
+            <div class="card bg-info text-white shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2">Total Bookings</h6>
+                            <h2 class="card-title mb-0">{{ total_bookings }}</h2>
+                            <small>{{ completed_bookings }} completed</small>
+                        </div>
+                        <i class="bi bi-calendar-check" style="font-size: 3rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6 col-xl-3">
+            <div class="card bg-warning text-white shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h6 class="card-subtitle mb-2">Total Revenue</h6>
+                            <h2 class="card-title mb-0">${{ "%.2f"|format(total_revenue) }}</h2>
+                        </div>
+                        <i class="bi bi-cash-stack" style="font-size: 3rem; opacity: 0.3;"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Quick Actions -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title mb-3">
+                        <i class="bi bi-lightning-fill text-warning"></i> Quick Actions
+                    </h5>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ url_for('manage_photographers') }}" class="btn btn-primary">
+                            <i class="bi bi-camera"></i> Manage Photographers
+                        </a>
+                        <a href="{{ url_for('manage_clients') }}" class="btn btn-outline-primary">
+                            <i class="bi bi-people"></i> Manage Clients
+                        </a>
+                        <a href="{{ url_for('manage_bookings') }}" class="btn btn-outline-info">
+                            <i class="bi bi-calendar-check"></i> View Bookings
+                        </a>
+                        <a href="{{ url_for('manage_payments') }}" class="btn btn-outline-success">
+                            <i class="bi bi-credit-card"></i> View Payments
+                        </a>
+                        <a href="{{ url_for('view_all_feedback') }}" class="btn btn-outline-warning">
+                            <i class="bi bi-star"></i> View Feedback
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row g-4">
+        <!-- Pending Photographer Approvals -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-warning text-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-clock-history"></i> Pending Photographer Approvals
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if pending_photographers %}
+                        <div class="list-group list-group-flush">
+                            {% for photographer in pending_photographers %}
+                            <div class="list-group-item px-0">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <h6 class="mb-1">{{ photographer[1] }}</h6>
+                                        <p class="mb-1 small text-muted">
+                                            <i class="bi bi-envelope"></i> {{ photographer[2] }}<br>
+                                            <i class="bi bi-camera"></i> {{ photographer[3] }}
+                                        </p>
+                                        <small class="text-muted">Registered: {{ photographer[4].strftime('%b %d, %Y') }}</small>
+                                    </div>
+                                    <div class="btn-group-vertical btn-group-sm">
+                                        <form method="POST" action="{{ url_for('approve_photographer', photographer_id=photographer[0]) }}">
+                                            <button type="submit" class="btn btn-success btn-sm">
+                                                <i class="bi bi-check-circle"></i> Approve
+                                            </button>
+                                        </form>
+                                        <form method="POST" action="{{ url_for('reject_photographer', photographer_id=photographer[0]) }}" class="mt-1">
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="bi bi-x-circle"></i> Reject
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="bi bi-check-circle text-success" style="font-size: 3rem;"></i>
+                            <p class="text-muted mt-3">No pending approvals</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Recent Activities -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm h-100">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-activity"></i> Recent Activities
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if recent_activities %}
+                        <div class="list-group list-group-flush">
+                            {% for activity in recent_activities %}
+                            <div class="list-group-item px-0">
+                                <div class="d-flex justify-content-between">
+                                    <div>
+                                        <span class="badge bg-secondary">{{ activity[0] }}</span>
+                                        <p class="mb-0 small mt-1">{{ activity[1] }}</p>
+                                    </div>
+                                    <small class="text-muted">{{ activity[2].strftime('%b %d') }}</small>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-4">
+                            <i class="bi bi-activity text-muted" style="font-size: 3rem;"></i>
+                            <p class="text-muted mt-3">No recent activities</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

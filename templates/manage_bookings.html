@@ -1,0 +1,85 @@
+<!-- ===================================== -->
+<!-- File: templates/manage_bookings.html -->
+<!-- Manage All Bookings -->
+<!-- ===================================== -->
+{% extends "base.html" %}
+
+{% block title %}Manage Bookings{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold">
+                <i class="bi bi-calendar-check"></i> Manage Bookings
+            </h2>
+            <p class="text-muted">View all photography session bookings</p>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {% if bookings %}
+                <div class="table-responsive">
+                    <table class="table table-hover table-sm">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Date & Time</th>
+                                <th>Client</th>
+                                <th>Photographer</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Created</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                            <tr>
+                                <td><strong>#{{ booking[0] }}</strong></td>
+                                <td>
+                                    <strong>{{ booking[1] }}</strong><br>
+                                    <small class="text-muted">{{ booking[2] }}</small>
+                                </td>
+                                <td>{{ booking[3] }}</td>
+                                <td>{{ booking[4] }}</td>
+                                <td>
+                                    <span class="badge bg-info">{{ booking[5] }}</span>
+                                </td>
+                                <td><small>{{ booking[7] or 'TBD' }}</small></td>
+                                <td class="text-success"><strong>${{ booking[6] }}</strong></td>
+                                <td>
+                                    {% if booking[10] == 'Confirmed' %}
+                                        <span class="badge bg-success">Confirmed</span>
+                                    {% elif booking[10] == 'Pending' %}
+                                        <span class="badge bg-warning">Pending</span>
+                                    {% elif booking[10] == 'Completed' %}
+                                        <span class="badge bg-info">Completed</span>
+                                    {% elif booking[10] == 'Cancelled' %}
+                                        <span class="badge bg-danger">Cancelled</span>
+                                    {% else %}
+                                        <span class="badge bg-dark">Rejected</span>
+                                    {% endif %}
+                                    <br>
+                                    <small class="text-muted">
+                                        C:{{ booking[8][:1] }} | P:{{ booking[9][:1] }}
+                                    </small>
+                                </td>
+                                <td><small>{{ booking[11].strftime('%b %d') }}</small></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="bi bi-calendar-x text-muted" style="font-size: 4rem;"></i>
+                    <h4 class="mt-3 text-muted">No bookings yet</h4>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

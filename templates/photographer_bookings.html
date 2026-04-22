@@ -1,0 +1,150 @@
+<!-- ===================================== -->
+<!-- File: templates/photographer_bookings.html -->
+<!-- Photographer Bookings Management -->
+<!-- ===================================== -->
+{% extends "base.html" %}
+
+{% block title %}My Bookings{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2 class="fw-bold">
+                <i class="bi bi-calendar-check"></i> Manage Bookings
+            </h2>
+            <p class="text-muted">View and manage all booking requests</p>
+        </div>
+    </div>
+    
+    <div class="card shadow-sm">
+        <div class="card-body">
+            {% if bookings %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Booking ID</th>
+                                <th>Date & Time</th>
+                                <th>Client</th>
+                                <th>Contact</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                            <tr>
+                                <td><strong>#{{ booking[0] }}</strong></td>
+                                <td>
+                                    <strong>{{ booking[1] }}</strong><br>
+                                    <small class="text-muted">
+                                        <i class="bi bi-clock"></i> {{ booking[2] }} ({{ booking[3] }}hrs)
+                                    </small>
+                                </td>
+                                <td>{{ booking[4] }}</td>
+                                <td>
+                                    <small>
+                                        <i class="bi bi-telephone"></i> {{ booking[5] }}<br>
+                                        <i class="bi bi-envelope"></i> {{ booking[6] }}
+                                    </small>
+                                </td>
+                                <td>
+                                    <span class="badge bg-info">{{ booking[7] }}</span><br>
+                                    <small class="text-success">${{ booking[8] }}</small>
+                                </td>
+                                <td>{{ booking[9] or 'TBD' }}</td>
+                                <td>
+                                    {% if booking[12] == 'Confirmed' %}
+                                        <span class="badge bg-success">
+                                            <i class="bi bi-check-circle"></i> Confirmed
+                                        </span>
+                                    {% elif booking[12] == 'Pending' %}
+                                        <span class="badge bg-warning">
+                                            <i class="bi bi-clock"></i> Pending
+                                        </span>
+                                    {% elif booking[12] == 'Completed' %}
+                                        <span class="badge bg-info">
+                                            <i class="bi bi-check-all"></i> Completed
+                                        </span>
+                                    {% elif booking[12] == 'Cancelled' %}
+                                        <span class="badge bg-danger">Cancelled</span>
+                                    {% elif booking[12] == 'Rejected' %}
+                                        <span class="badge bg-dark">Rejected</span>
+                                    {% endif %}
+                                    <br>
+                                    <small class="text-muted">
+                                        Your Status: {{ booking[11] }}
+                                    </small>
+                                </td>
+                                <td>
+                                    {% if booking[11] == 'Pending' %}
+                                        <div class="btn-group-vertical btn-group-sm">
+                                            <form method="POST" action="{{ url_for('confirm_booking', booking_id=booking[0]) }}" class="d-inline">
+                                                <button type="submit" class="btn btn-success btn-sm">
+                                                    <i class="bi bi-check-circle"></i> Confirm
+                                                </button>
+                                            </form>
+                                            <button type="button" class="btn btn-danger btn-sm" 
+                                                    data-bs-toggle="modal" data-bs-target="#rejectModal{{ booking[0] }}">
+                                                <i class="bi bi-x-circle"></i> Reject
+                                            </button>
+                                        </div>
+                                    {% elif booking[12] == 'Confirmed' %}
+                                        <form method="POST" action="{{ url_for('complete_booking', booking_id=booking[0]) }}">
+                                            <button type="submit" class="btn btn-primary btn-sm">
+                                                <i class="bi bi-check-all"></i> Mark Complete
+                                            </button>
+                                        </form>
+                                    {% endif %}
+                                    
+                                    {% if booking[13] %}
+                                        <small class="text-muted d-block mt-1">
+                                            <i class="bi bi-info-circle"></i> {{ booking[13][:30] }}...
+                                        </small>
+                                    {% endif %}
+                                    
+                                    <!-- Reject Modal -->
+                                    <div class="modal fade" id="rejectModal{{ booking[0] }}" tabindex="-1">
+                                        <div class="modal-dialog">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h5 class="modal-title">Reject Booking</h5>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                                </div>
+                                                <form method="POST" action="{{ url_for('reject_booking', booking_id=booking[0]) }}">
+                                                    <div class="modal-body">
+                                                        <p>Are you sure you want to reject this booking?</p>
+                                                        <div class="mb-3">
+                                                            <label for="reason{{ booking[0] }}" class="form-label">Reason</label>
+                                                            <textarea class="form-control" id="reason{{ booking[0] }}" 
+                                                                      name="reason" rows="2" required></textarea>
+                                                        </div>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                        <button type="submit" class="btn btn-danger">Reject Booking</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-5">
+                    <i class="bi bi-calendar-x text-muted" style="font-size: 4rem;"></i>
+                    <h4 class="mt-3 text-muted">No bookings yet</h4>
+                    <p class="text-muted">Booking requests will appear here</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,111 @@
+<!-- ===================================== -->
+<!-- File: templates/give_feedback.html -->
+<!-- Submit Feedback -->
+<!-- ===================================== -->
+{% extends "base.html" %}
+
+{% block title %}Give Feedback{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-star-fill"></i> Give Feedback
+                    </h4>
+                </div>
+                <div class="card-body p-4">
+                    <!-- Booking Info -->
+                    <div class="alert alert-light border">
+                        <h6><i class="bi bi-info-circle"></i> Booking Information</h6>
+                        <hr>
+                        <p class="mb-1"><strong>Booking ID:</strong> #{{ booking[0] }}</p>
+                        <p class="mb-1"><strong>Date:</strong> {{ booking[1] }}</p>
+                        <p class="mb-1"><strong>Type:</strong> {{ booking[2] }}</p>
+                        <p class="mb-0"><strong>Photographer:</strong> {{ booking[3] }}</p>
+                    </div>
+                    
+                    <!-- Feedback Form -->
+                    <form method="POST" action="{{ url_for('give_feedback', booking_id=booking[0]) }}">
+                        <!-- Rating -->
+                        <div class="mb-4">
+                            <label class="form-label">
+                                <strong>Rating</strong> <span class="text-danger">*</span>
+                            </label>
+                            <div class="rating-stars text-center py-3">
+                                <input type="radio" name="rating" value="5" id="star5" required>
+                                <label for="star5"><i class="bi bi-star-fill"></i></label>
+                                
+                                <input type="radio" name="rating" value="4" id="star4">
+                                <label for="star4"><i class="bi bi-star-fill"></i></label>
+                                
+                                <input type="radio" name="rating" value="3" id="star3">
+                                <label for="star3"><i class="bi bi-star-fill"></i></label>
+                                
+                                <input type="radio" name="rating" value="2" id="star2">
+                                <label for="star2"><i class="bi bi-star-fill"></i></label>
+                                
+                                <input type="radio" name="rating" value="1" id="star1">
+                                <label for="star1"><i class="bi bi-star-fill"></i></label>
+                            </div>
+                            <p class="text-center text-muted small">Click on stars to rate (1 = Poor, 5 = Excellent)</p>
+                        </div>
+                        
+                        <!-- Comment -->
+                        <div class="mb-4">
+                            <label for="comment" class="form-label">
+                                <strong>Your Feedback</strong>
+                            </label>
+                            <textarea class="form-control" id="comment" name="comment" rows="5" 
+                                      placeholder="Share your experience with this photographer..."></textarea>
+                        </div>
+                        
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i>
+                            Your feedback helps photographers improve their service and helps other clients make informed decisions.
+                        </div>
+                        
+                        <!-- Submit Buttons -->
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('my_bookings') }}" class="btn btn-secondary btn-lg">
+                                <i class="bi bi-x-circle"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-send"></i> Submit Feedback
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.rating-stars {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    gap: 10px;
+}
+
+.rating-stars input[type="radio"] {
+    display: none;
+}
+
+.rating-stars label {
+    font-size: 3rem;
+    color: #ddd;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.rating-stars label:hover,
+.rating-stars label:hover ~ label,
+.rating-stars input[type="radio"]:checked ~ label {
+    color: #ffc107;
+}
+</style>
+{% endblock %}
